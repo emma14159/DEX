@@ -66,6 +66,12 @@ def init_buffer(cfg, buffer, agent, normalize=True):
     demo_path = os.path.join(demo_path, file_name)
     demo = np.load(demo_path, allow_pickle=True)
     demo_obs, demo_acs = demo['obs'], demo['acs']
+    # --- Contribution: corrupt demonstration actions with Gaussian noise ---
+    demo_noise = float(getattr(cfg, 'demo_noise', 0.0))
+    if demo_noise > 0:
+        rng = np.random.default_rng(int(cfg.seed))
+        demo_acs = np.clip(demo_acs + rng.normal(0.0, demo_noise, size=demo_acs.shape), -1.0, 1.0)
+        print('[demo_noise] sigma=%s seed=%s mean_abs_change=%.4f' % (demo_noise, cfg.seed, np.abs(demo_acs - demo['acs']).mean()))
 
     episode_cache = ReplayCache(buffer.T)
     for epsd in range(cfg.num_demo):

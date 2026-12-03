@@ -11,6 +11,7 @@ n_eval: 10
 n_save: 5
 n_log: 100
 num_demo: 100
+demo_noise: 0.0
 n_seed_steps: ${agent.n_seed_steps}
 
 replay_buffer_capacity: 100_000
@@ -32,7 +33,7 @@ mpi: {rank: null, is_chef: null, num_workers: null}
 # Working space
 hydra:
   run:
-    dir: ./exp_local/${task}/${agent.name}/d${num_demo}/s${seed}
+    dir: ./exp_local/${task}/${agent.name}/d${num_demo}_n${demo_noise}/s${seed}
   sweep:
     dir: ./exp_local/${task}/${agent.name}/d${num_demo}
     subdir: ${seed}

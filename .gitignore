@@ -66,4 +66,6 @@ build/
 .ipynb_checkpoints
 
 ## flake8
-.flake8
+.flake8exp_local/
+*.bak
+*.pth
